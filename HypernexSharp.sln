@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HypernexSharp", "HypernexSh
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HypernexSharp.Tests", "HypernexSharp.Tests\HypernexSharp.Tests.csproj", "{A4761F30-A1A3-4B22-B83D-1F23DA041188}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HypernexSharp.Ipfs", "HypernexSharp.Ipfs\HypernexSharp.Ipfs.csproj", "{583EFCCA-2F77-4EEC-97F9-34306DC6534E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{A4761F30-A1A3-4B22-B83D-1F23DA041188}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A4761F30-A1A3-4B22-B83D-1F23DA041188}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A4761F30-A1A3-4B22-B83D-1F23DA041188}.Release|Any CPU.Build.0 = Release|Any CPU
+		{583EFCCA-2F77-4EEC-97F9-34306DC6534E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{583EFCCA-2F77-4EEC-97F9-34306DC6534E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{583EFCCA-2F77-4EEC-97F9-34306DC6534E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{583EFCCA-2F77-4EEC-97F9-34306DC6534E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
