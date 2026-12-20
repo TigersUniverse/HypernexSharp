@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Net.Http.Headers;
 using HypernexSharp.SerializationObjects;
 using HypernexSharp.SerializationObjects.Avatars;
@@ -99,9 +100,9 @@ public class HypernexClient: IDisposable
         }
         private async Task<Response<T>?> PostAsyncFile<T>(string uri, Stream file)
         {   
-            using var mulipartFormContent = new MultipartFormDataContent();
-            mulipartFormContent.Add(new StreamContent(file), "file"); // load and add the file
-            using HttpResponseMessage response = await _client.PostAsync(uri, mulipartFormContent); // Send that jawn over
+            using var multipartFormContent = new MultipartFormDataContent();
+            multipartFormContent.Add(new StreamContent(file), "file"); // load and add the file
+            using HttpResponseMessage response = await _client.PostAsync(uri, multipartFormContent); // Send that jawn over
             return JsonConvert.DeserializeObject<Response<T>>(await response.Content.ReadAsStringAsync()); // Handle response
         }
 
@@ -129,12 +130,14 @@ public class HypernexClient: IDisposable
             var buffer = System.Text.Encoding.UTF8.GetBytes(dataJson);
             var byteContent = new ByteArrayContent(buffer);
             byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-            using HttpResponseMessage response = await _client.PatchAsync(uri, byteContent);
+            using HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("PATCH"), uri);
+            request.Content = byteContent;
+            using HttpResponseMessage response = await _client.SendAsync(request);
             return JsonConvert.DeserializeObject<ReducedResponse>(await response.Content.ReadAsStringAsync());
         }
         private async Task<ReducedResponse?> PatchAsyncReduced(string uri)
         {
-            using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Patch, uri);
+            using HttpRequestMessage request = new HttpRequestMessage(new HttpMethod("PATCH"), uri);
             using HttpResponseMessage response = await _client.SendAsync(request);
             return JsonConvert.DeserializeObject<ReducedResponse>(await response.Content.ReadAsStringAsync());
         }
