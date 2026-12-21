@@ -4,6 +4,9 @@ namespace HypernexSharp.SerializationObjects;
 
 public class ReducedResponse
 {
+    [JsonIgnore]
+    public int StatusCode;
+    
     [JsonProperty("success")]
     public bool Success { get; set; }
     

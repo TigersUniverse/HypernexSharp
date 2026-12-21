@@ -8,7 +8,7 @@ public class UserData
     public string Id { get; set; } = string.Empty;
 
     [JsonProperty("username")]
-    public string UserName { get; set; } = string.Empty;
+    public string Username { get; set; } = string.Empty;
 
     [JsonProperty("following")]
     public string[] Following { get; set; } =  Array.Empty<string>();
@@ -35,10 +35,9 @@ public class UserData
 public enum Rank
 {
     Guest = 0,
-    Incompleter = 1,
-    Registered = 2,
-    Verified = 3,
-    Moderator = 4,
-    Admin = 5,
-    Owner = 6
+    Registered = 1,
+    Verified = 2,
+    Moderator = 3,
+    Admin = 4,
+    Owner = 5
 }
