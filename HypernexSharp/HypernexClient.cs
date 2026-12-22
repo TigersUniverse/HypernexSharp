@@ -17,7 +17,8 @@ namespace HypernexSharp;
 // http clients are IDisposable, it means they get dropped from memory when they are done
 public class HypernexClient(HypernexSettings _settings): IDisposable
 {
-    private string currentToken = String.Empty;
+    internal string userId = String.Empty;
+    internal string currentToken = String.Empty;
     private readonly HttpClient _client = new()
     {
         BaseAddress = new Uri(_settings.ApiDomain),
@@ -27,15 +28,17 @@ public class HypernexClient(HypernexSettings _settings): IDisposable
     // Auth Headers
     public bool HasAuthorizationHeader() => _client.DefaultRequestHeaders.Contains("Authorization");
     
-    public void Authorize(string token)
+    public void Authorize(string userId, string token)
     {
         Unauthorize();
+        this.userId = userId;
         currentToken = token;
         _client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", $"Bearer {token}");
     }
 
     public void Unauthorize()
     {
+        userId = String.Empty;
         currentToken = String.Empty;
         _client.DefaultRequestHeaders.Remove("Authorization");
     }
@@ -393,7 +396,7 @@ public class HypernexClient(HypernexSettings _settings): IDisposable
             await DeleteAsyncReduced($"api/{_settings.ApiVersion}/world/{id}");
 
     #endregion
-
+    
     // IDisposable Interface required function
     public void Dispose()
     {

@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Threading.Tasks;
-using HypernexSharp.SerializationObjects;
+﻿using HypernexSharp.SerializationObjects;
 using HypernexSharp.SerializationObjects.Server;
 using HypernexSharp.SerializationObjects.Users;
 using Newtonsoft.Json;
@@ -19,6 +16,7 @@ namespace HypernexSharp.Tests
             Permissions = [RefreshTokenPermissions.FULL_ACCESS]
         };
         private static string token = String.Empty;
+        private static HypernexRealtime? realtime;
 
         private static void PrettyPrint(object? o)
         {
@@ -45,6 +43,8 @@ namespace HypernexSharp.Tests
                 }*/
             };
             await AttemptAuth();
+            Console.ReadKey(true);
+            realtime?.Dispose();
         }
 
         private static async Task AttemptAuth()
@@ -62,7 +62,7 @@ namespace HypernexSharp.Tests
                 return;
             }
             token = jwtResponse.Result!.Token;
-            client.Authorize(token);
+            client.Authorize(userId, token);
             Response<PrivateUserData>? userResponse = await client.GetUserById(userId);
             PrettyPrint(userResponse);
             // TODO: Status code
@@ -79,6 +79,36 @@ namespace HypernexSharp.Tests
             // generally, you can ignore the response unless you NEED to know if a heartbeat was sent
             ReducedResponse? heartbeatResponse = await client.Heartbeat();
             PrettyPrint(heartbeatResponse);
+            if (info == null)
+            {
+                Console.WriteLine("Didn't get ServerInformation");
+                return;
+            }
+            // Now, we create a connection to the realtime server
+            RealtimeConnection(info.Result!);
+        }
+
+        private static void RealtimeConnection(ServerInformation info)
+        {
+            realtime = new HypernexRealtime(client, info, subscribeNow: true);
+            realtime.OnConnected += clientId =>
+            {
+                Console.WriteLine("Connected with ClientId: " + clientId);
+            };
+            realtime.OnMessage += (type, message) =>
+            {
+                Console.WriteLine($"Got MessageType {type} with content: {message}");
+            };
+            realtime.OnDisconnect += (b, exception) =>
+            {
+                if (b)
+                {
+                    Console.WriteLine("Disconnected with Error");
+                    Console.WriteLine(exception);
+                    return;
+                }
+                Console.WriteLine("Disconnected normally");
+            };
         }
     }
 }
