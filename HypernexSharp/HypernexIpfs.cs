@@ -2,7 +2,7 @@
 using Ipfs.CoreApi;
 using Ipfs.Engine;
 
-namespace HypernexSharp.Ipfs;
+namespace HypernexSharp;
 
 public class HypernexIpfs : IDisposable
 {

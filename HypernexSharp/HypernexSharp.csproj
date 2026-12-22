@@ -9,6 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="Centrifuge" Version="1.0.0" />
+      <PackageReference Include="Ipfs.Engine" Version="0.13.0" />
       <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
       <PackageReference Include="System.Net.Http" Version="4.3.4" />
     </ItemGroup>
