@@ -17,6 +17,7 @@ namespace HypernexSharp;
 // http clients are IDisposable, it means they get dropped from memory when they are done
 public class HypernexClient(HypernexSettings _settings): IDisposable
 {
+    private string currentToken = String.Empty;
     private readonly HttpClient _client = new()
     {
         BaseAddress = new Uri(_settings.ApiDomain),
@@ -28,11 +29,16 @@ public class HypernexClient(HypernexSettings _settings): IDisposable
     
     public void Authorize(string token)
     {
-        _client.DefaultRequestHeaders.Remove("Authorization");
+        Unauthorize();
+        currentToken = token;
         _client.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", $"Bearer {token}");
     }
-    
-    public void Unauthorize() => _client.DefaultRequestHeaders.Remove("Authorization");
+
+    public void Unauthorize()
+    {
+        currentToken = String.Empty;
+        _client.DefaultRequestHeaders.Remove("Authorization");
+    }
 
     #region HTTP Helper Functions
 
@@ -224,6 +230,9 @@ public class HypernexClient(HypernexSettings _settings): IDisposable
     
         public async Task<Response<GameServerData>?> PollInstance(string id) => 
             await GetAsync<GameServerData>($"api/{_settings.ApiVersion}/instance/poll/{id}");
+
+        public async Task<Response<ServerScripts[]>?> GetWorldServerScripts(string id, string worldId) =>
+            await GetAsync<ServerScripts[]>($"api/{_settings.ApiVersion}/instance/{id}/scripts/{worldId}");
 
         public async Task<Response<GameServerData>?> GetInstance(string id) => 
             await GetAsync<GameServerData>($"api/{_settings.ApiVersion}/instance/{id}");

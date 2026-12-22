@@ -15,6 +15,14 @@ public class HypernexIpfs : IDisposable
     }
 
     /// <summary>
+    /// Checks if a provided cId is an IPFS Content Id or a Uri
+    /// </summary>
+    /// <param name="potentialCId">THe potential Content Id or Uri input</param>
+    /// <returns>Whether the provided input is a cId or not</returns>
+    public static bool IsIpfs(string potentialCId) =>
+        potentialCId.Contains("https://") || potentialCId.Contains("http://");
+
+    /// <summary>
     /// Gets a list of all files pinned on the Node.
     /// </summary>
     /// <returns>cIds of every file pinned</returns>
