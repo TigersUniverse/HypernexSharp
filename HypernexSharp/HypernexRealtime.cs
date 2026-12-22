@@ -82,12 +82,13 @@ public class HypernexRealtime : IDisposable
     public void Disconnect()
     {
         if(!Connected) return;
+        chatSubscription?.Dispose();
+        chatSubscription = null;
         realtimeClient.Disconnect();
     }
 
     public void Dispose()
     {
-        chatSubscription?.Dispose();
         Disconnect();
         realtimeClient.Dispose();
     }
