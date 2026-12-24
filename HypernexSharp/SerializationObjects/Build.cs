@@ -15,6 +15,9 @@ public class Build
 
     [JsonProperty("privateKey")]
     public string PrivateKey { get; set; } = string.Empty;
+
+    [JsonProperty("hash")]
+    public string Hash { get; set; } = string.Empty;
 }
 
 public enum Platform
